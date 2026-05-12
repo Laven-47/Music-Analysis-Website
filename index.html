@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>音链工作台</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="workspace" aria-label="音乐解析工作台">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Music Resolver</p>
+            <h1>音链工作台</h1>
+          </div>
+          <div class="status-pill">
+            <span class="pulse"></span>
+            合法授权模式
+          </div>
+        </header>
+
+        <section class="resolver">
+          <div class="input-panel">
+            <div class="section-title">
+              <span>解析链接</span>
+              <small>网易云音乐 / QQ音乐 / 酷狗 / 酷我</small>
+            </div>
+            <label class="field-label" for="musicUrl">歌曲或歌单链接</label>
+            <div class="url-row">
+              <input
+                id="musicUrl"
+                type="url"
+                placeholder="粘贴音乐平台分享链接，例如 https://music.163.com/song?id=..."
+                autocomplete="off"
+              />
+              <button id="parseBtn" type="button">解析</button>
+            </div>
+            <div class="options-grid" aria-label="解析选项">
+              <label class="check-row">
+                <input id="metaOnly" type="checkbox" checked />
+                <span>只解析元数据</span>
+              </label>
+              <label class="check-row">
+                <input id="coverSync" type="checkbox" checked />
+                <span>同步封面</span>
+              </label>
+              <label class="check-row">
+                <input id="lyricSync" type="checkbox" checked />
+                <span>同步歌词</span>
+              </label>
+            </div>
+            <p class="notice">
+              当前示例不会绕过平台版权、会员或 DRM 限制。接入后端时请使用你有权访问的官方、开放或自有授权接口。
+            </p>
+          </div>
+
+          <aside class="platform-panel" aria-label="支持平台">
+            <button class="platform active" data-platform="netease" type="button">
+              <span class="platform-mark netease">N</span>
+              <span>网易云音乐</span>
+            </button>
+            <button class="platform" data-platform="qq" type="button">
+              <span class="platform-mark qq">Q</span>
+              <span>QQ音乐</span>
+            </button>
+            <button class="platform" data-platform="kugou" type="button">
+              <span class="platform-mark kugou">K</span>
+              <span>酷狗音乐</span>
+            </button>
+            <button class="platform" data-platform="kuwo" type="button">
+              <span class="platform-mark kuwo">W</span>
+              <span>酷我音乐</span>
+            </button>
+          </aside>
+        </section>
+
+        <section class="result-grid">
+          <article class="track-card">
+            <div class="cover" aria-hidden="true">
+              <div class="disc"></div>
+              <div class="tone-bars">
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+            <div class="track-info">
+              <p id="platformLabel" class="eyebrow">等待链接</p>
+              <h2 id="songTitle">粘贴链接后开始解析</h2>
+              <p id="artistName">系统将识别平台、歌曲 ID、可用元数据与下载规格。</p>
+              <div class="meta-list">
+                <span id="songId">ID: --</span>
+                <span id="albumName">专辑: --</span>
+                <span id="duration">时长: --</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="download-panel">
+            <div class="section-title">
+              <span>可用资源</span>
+              <small id="resourceStatus">未解析</small>
+            </div>
+            <div id="qualityList" class="quality-list">
+              <div class="empty-state">解析完成后会显示可用音质、歌词和封面资源。</div>
+            </div>
+            <div class="action-row">
+              <button id="copyBtn" type="button" disabled>复制结果</button>
+              <button id="exportBtn" type="button" disabled>导出 JSON</button>
+            </div>
+          </article>
+        </section>
+
+        <section class="history-section">
+          <div class="section-title">
+            <span>解析记录</span>
+            <small>最近 6 条</small>
+          </div>
+          <div id="historyList" class="history-list">
+            <div class="empty-state compact">暂无记录</div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
